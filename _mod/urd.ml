@@ -39,6 +39,12 @@ let srl ar =
  ('-2.4:5.6:-2.4:2.1:4:5.6')
 *)
 
+let rng s =
+  let spt = split_on ':' s in
+  match spt with
+  | f1::f2::_ -> let f = (fun sp -> float_of_string (Printf.sprintf "%.2g" (float_of_string sp))) in (f f1, f f2)
+  | _ -> failwith "rng"
+
 (*
   let s = "-2.4:5.6:-2.4:2.1:4:5.6" in
 *)
@@ -79,6 +85,17 @@ let srl1 ar =
  ('-2.4:5.6:\000\143\204\255')
 *)
 
+let rng2 s =
+  let sp = split_on ':' s in
+  let f1, f2 =
+    match sp with
+    | f1::f2::_::[] -> (f1, f2)
+    | f1::f2::_ -> (f1, f2)
+    | _ -> assert false
+  in
+  (float_of_string f1,
+   float_of_string f2)
+
 (** un-serialize, serialized on two octets *)
 let urd2 s =
   let sp = split_on ':' s in
@@ -103,6 +120,17 @@ let urd2 s =
     float_of_string (Printf.sprintf "%.2g" fd)
   )
 ;;
+
+let rng1 s =
+  let sp = split_on ':' s in
+  let f1, f2, srl =
+    match sp with
+    | f1::f2::srl::[] -> (f1, f2, srl)
+    | f1::f2::srl -> (f1, f2, String.concat ":" srl)
+    | _ -> assert false
+  in
+  (float_of_string f1,
+   float_of_string f2)
 
 (** un-serialize, serialized on one octet *)
 let urd1 s =
@@ -181,3 +209,10 @@ module Rvt = struct
   let t1_o_str r = r
   let t2_o_str r = r
 end
+
+module Rng = struct
+  let rng s = rng s
+  let rng1 s = rng1 s
+  let rng2 s = rng2 s
+end
+

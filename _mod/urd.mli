@@ -21,3 +21,8 @@ module Rvt : sig
   val t1_o_str: string -> t1
   val t2_o_str: string -> t2
 end
+module Rng : sig
+  val rng : t -> float * float
+  val rng1 : t1 -> float * float
+  val rng2 : t2 -> float * float
+end
